@@ -1,0 +1,561 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASD Hospital - Your Health is Our Priority</title>
+    <script src="https://kit.fontawesome.com/11b443e7bd.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background-color: #c9c6c6;
+            padding: 20px;
+            text-align: center;
+        }
+        .header .logo {
+            border-radius: 50px;
+            width: 250px;
+            height: 100px;
+        }
+        .header p {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        #navbar {
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+            background-color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        #navbar a {
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            transition: background-color 0.3s;
+             position: sticky;
+        }
+        #navbar a:hover {
+            background-color: #4f24ea;
+            color: black;
+        }
+        #navbar a.active {
+            background-color: #04AA6D;
+            color: white;
+        }
+        #navbar .login button {
+            background-color: #541ef5;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+        #navbar .login button:hover {
+            background-color: #2c1ab7;
+        }
+
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+        .content img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        marquee {
+            background-color: #04AA6D;
+            color: white;
+            padding: 10px;
+            font-size: 1em;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .btn a {
+            color: white;
+            text-decoration: none;
+        }
+        .btn.success { background-color: #04AA6D; }
+        .btn.info { background-color: dodgerblue; }
+        .btn.warning { background-color: orange; }
+        .btn:hover { background-color: #910d0d; }
+
+        .serv h3, .serv p {
+            margin: 10px 0;
+        }
+
+        .service {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .service div {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 45%;
+            text-align: center;
+        }
+        .service img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .service p {
+            font-size: 0.9em;
+            color: #333;
+        }
+        .service a {
+            color: blue;
+            text-decoration: none;
+        }
+        .service a:hover {
+            text-decoration: underline;
+        }
+
+        #depart h3 {
+            margin: 20px 0;
+        }
+        .depart1, .depart2 {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        fieldset {
+            background-color: rgb(94, 128, 0);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            width: 200px;
+            text-align: center;
+        }
+        fieldset img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        fieldset p {
+            color: white;
+            margin: 10px 0;
+        }
+        fieldset a {
+            color: white;
+            text-decoration: none;
+        }
+        fieldset a:hover {
+            text-decoration: underline;
+        }
+
+        .package {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .packa, .packb, .packc {
+            background-color: #fff;
+            border: 2px solid #04AA6D;
+            border-radius: 30px;
+            width: 300px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .up {
+            background-color: navy;
+            color: #f2f2f2;
+            padding: 15px;
+            text-align: center;
+        }
+        .mi {
+            list-style: none;
+            padding: 10px;
+            background-color: aliceblue;
+        }
+       
+        .dn {
+            text-align: center;
+            padding: 15px;
+            background-color: aliceblue;
+        }
+        .a {
+            background-color: navy;
+            color: #eee;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .a a {
+            color: #04AA6D;
+            text-decoration: none;
+        }
+        .a:hover {
+            background-color: #1a1a66;
+        }
+
+        .condition {
+            background-color: #eee;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .last {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .left, .mid, .right {
+            text-align: center;
+        }
+        .left img {
+            width: 75px;
+            height: 80px;
+            border-radius: 10px;
+        }
+        .mid a {
+            color: #333;
+            text-decoration: none;
+            display: block;
+            margin: 5px 0;
+        }
+        .mid a:hover {
+            text-decoration: underline;
+        }
+        .right form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .right input, .right textarea {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .right input[type="submit"] {
+            background-color: #04AA6D;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .right input[type="submit"]:hover {
+            background-color: #038c5a;
+        }
+        .terms {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .terms a {
+            color: #333;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .terms a:hover {
+            text-decoration: underline;
+        }
+        .terms .down p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            #navbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            #navbar a, #navbar .login button {
+                float: none;
+                display: block;
+                text-align: left;
+            }
+            .service, .package, .depart1 {
+                flex-direction: column;
+                align-items: center;
+            }
+            .service div, .packa, .packb, .packc, fieldset {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .last {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        ul{
+          list-style-type: none;
+        } 
+        button a{
+          text-decoration: none;
+          
+          color: black;
+        }button
+        {
+          background-color: #04AA6D;
+          border-radius: 30px;
+          
+        }
+       
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img class="logo" src="logo hospital.jpg" alt="logo of NASD">
+        <p><strong>Welcome To NASD Hospital - Your Health is Our Priority</strong></p>
+    </div>
+    <br>
+
+    <div id="navbar">
+        <a class="active" href="#head">Home</a>
+        <a href="#Services">Facility & Services</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#depart">Departments</a>
+        <a href="#package">Health Packages</a>
+        <div class="login">
+            <button><a href="patientlogin.php">Login</a></button>
+        </div>
+    </div>
+
+    <div class="content">
+        <img src="image.jpg" alt="our hospital">
+        <marquee scrollamount="15" class="marquee" behavior="scroll" direction="left">
+            AMBULANCE HOTLINE: +977-9803111111, +977-9803222222 | HELI RESCUE HOTLINE: +977-01-4169308, +977-9801120379 | CALL CENTER: +977-9801120379, +977-9801120377 | NASD@HOME: +977-9860939995
+        </marquee>
+
+        <br>
+        <h3 id="Services"><u>Facility And Services:</u></h3>
+        <button class="btn success"><a href="patientlogin.php">Book Appointment</a></button>
+        <button class="btn info"><a href="ourdoctors.html">Find Doctors</a></button>
+        <button class="btn warning"><a href="patientlogin.php">Lab Report</a></button>
+
+        <div class="serv">
+            <h3>Our Services</h3>
+            <p>We Provide Various Directions as:</p>
+        </div>
+        <div class="service">
+            <div class="tele" style="background-color: yellowgreen;">
+                <h4>Tele Consultation</h4>
+                <img src="https://www.silveralliance.com/wp-content/uploads/2020/10/La-teleconsultation-comment-ca-marche.jpg" alt="Tele consultation image">
+                <p>Tele Consultation at NASD Hospital allows patients outside the valley to stay in touch with their doctors. This service helps those unable to travel to the hospital. Patients can consult and share problems with doctors for proper health guidance.</p>
+                <p style="color: red;">For Tele Consultation Please call at: <a href="tel:+9779860048738" style="color: blue;">+977 9860048738</a></p>
+            </div>
+            <div class="heli" style="background-color: yellow;">
+                <h4>Heli Rescue</h4>
+                <img src="https://cdn.pixabay.com/photo/2017/11/01/12/27/rescue-2907864_1280.jpg" alt="helicopter">
+                <p>NASD Hospital provides helicopter rescue services. Our hospital has a rooftop helipad system to operate this service.</p>
+                <p style="color: red;">For Heli rescue call at: <a href="tel:+977982342345" style="color: blue;">+977 982342345</a></p>
+            </div>
+        </div>
+
+        <div class="service">
+            <div class="wards" style="background-color: rgb(6, 127, 57); color: white;">
+                <h4>Wards and Rooms</h4>
+                <p>NASD Hospital provides different room services based on patient needs.</p>
+                <h6>General Room</h6>
+                <ul>
+                    <li>2 Bedded room</li>
+                    <li>4 Bedded room</li>
+                    <li>6 Bedded room</li>
+                    <li>8 Bedded room</li>
+                    <li><img src="https://tse2.mm.bing.net/th/id/OIP.PW-bz-ni_BGIpLd_9XnURAHaEJ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="General Room"></li>
+                </ul>
+                <h6>Private Cabin</h6>
+                <p>Single private room designed for one patient and one attendant.</p>
+                <img src="https://tse1.mm.bing.net/th/id/OIP.Aer_bOtnakn9SA2BAvjk5AHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Private Cabin">
+                <h6>Pediatric Ward</h6>
+                <p>Care for children requiring extended hospitalization.</p>
+                <img src="https://tse4.mm.bing.net/th/id/OIP.Ia1hUpmhFCGnhtAsSwcLVQHaFi?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pediatric Ward">
+            </div>
+            <div class="ambu" style="background-color: yellowgreen;">
+                <h4>Ambulance</h4>
+                <p>A high-quality ambulance service with trained staff ensures patient safety and provides essential treatments like oxygen masks. 
+A high-quality Emergency Medical Services (EMS) promptly dispatches properly equipped ambulances staffed by rigorously trained and regularly re-certified paramedics following up-to-date evidence-based protocols, alongside pre-hospital critical care doctor in serious cases, to patient in dire need of medical attention. The goal of EMS is therefore not only to safely transport patient to definitive care at the nearest hospital as quickly as possible, but also to assess patients and commence essential and potentially life-saving treatment at the scene and during transfer.</p>
+                <img src="https://tse2.mm.bing.net/th/id/OIP.HILxeuw9NjHAm71w_QgLsQHaFQ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ambulance">
+                <p style="color: red;">For Ambulance Call at: <a href="tel:+9779845637678" style="color: blue;">+977 9845637678</a></p>
+                <h4><u>Emergency Services</u></h4>
+                <img src="https://norvichospital.com/wp-content/uploads/2023/04/Emergency-1024x1024.png" alt="Emergency">
+                <p>GIH has a 15-bed Emergency with a resuscitation room and trauma team, running 24x7 by consultants, medical officers, nurses, and paramedics.
+                  The Emergency Medical Services (EMS) promptly dispatches well equipped ambulances staffed by well trained paramedics. The staff are certified on regular basis following up-to-date evidence-based protocols. A specialist doctor is also involved in pre-hospital care in transferring critically ill patients. 
+
+
+The goal of EMS is not only to safely transfer patients to the definite care at the nearest hospital as quickly as possible, but also to assess patients and commence essential and potentially life-saving treatment at the scene and during transfer.
+
+
+                </p>
+            </div>
+        </div>
+
+        <div class="service">
+            <div class="pharm" style="background-color: yellowgreen;">
+                <h4>Pharmacy</h4>
+                <p>Pharmacy ensures safe and effective drug use with a team of 10 pharmacists following "Good Pharmacy Practice" guidelines.</p>
+                <img src="https://c8.alamy.com/comp/R22PH7/pharmacist-checking-medicine-in-shelf-R22PH7.jpg" alt="Pharmacy">
+            </div>
+            <div class="nurse" style="background-color: yellow;">
+                <h4>Nursing</h4>
+                <p>The Nursing Department delivers quality healthcare with a "Patient First" philosophy, maintaining international nursing standards.</p>
+                <img src="https://tse3.mm.bing.net/th/id/OIP.Rs-KnIzo3NejsWZxyEsC3wHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Nursing">
+            </div>
+        </div>
+
+        <h3 id="depart" style="text-align: center;"><u>Departments:</u></h3>
+        <div class="depart1">
+            <fieldset>
+                <a href="anes.html">
+                    <img src="https://www.mua.edu/uploads/sites/10/2023/02/what-is-anesthesiology.webp" alt="Anesthesiology">
+                    <p>Anesthesiology</p>
+                </a>
+            </fieldset>
+            <fieldset>
+                <a href="Cardio.html">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTcCJk0LergJR4oUq5t9Z468uRnxXmPa9L_w&s" alt="Cardiology">
+                    <p>Cardiology and Vascular Surgery</p>
+                </a>
+            </fieldset>
+            <fieldset>
+                <a href="critical.html">
+                    <img src="https://www.mgmch.org/images/critical-care-pro.webp" alt="Critical Care">
+                    <p>Critical Care Medicine</p>
+                </a>
+            </fieldset>
+            <fieldset>
+                <a href="dentist.html">
+                    <img src="https://dailymedia.case.edu/wp-content/uploads/2018/01/17142228/GettyImages-510634014-2.jpg" alt="Dentistry">
+                    <p>Dentistry and Dental Surgery</p>
+                </a>
+            </fieldset>
+            <fieldset>
+                <a href="dermato.html">
+                    <img src="https://post.healthline.com/wp-content/uploads/2020/06/dermatologist-skin-doctor-1296x728-header.jpg" alt="Dermatology">
+                    <p>Dermatology & STD</p>
+                </a>
+            </fieldset>
+            <fieldset>
+                <a href="endo.html">
+                    <img src="https://lirp.cdn-website.com/6fe71637/dms3rep/multi/opt/PhilipRabitoMDPC-83036-endocrinologist-primarty-physician-blogbanner1-1920w.jpg" alt="Endocrinology">
+                    <p>Endocrinology and Diabetology</p>
+                </a>
+            </fieldset>
+        </div>
+
+        <h3 id="package" style="text-align: center;"><u>Health Packages:</u></h3>
+        <div class="package">
+            <div class="packa">
+                <div class="up">Comprehensive Wellness Checkup</div>
+                <div class="mi">
+                    <ul>&diams; DOCTOR'S CONSULTATION</ul>
+                    <ul>&diams; URINE ROUTINE</ul>
+                    <ul>&diams; CREATININE</ul>
+                    <ul>&diams; SGOT</ul>
+                    <ul>&diams; CHEST X-RAY</ul>
+                    <ul>&diams; URIC ACID</ul>
+                    <ul>&diams; LIPID PROFILE</ul>
+                </div>
+                <hr>
+                <div class="dn">
+                    <button class="a"><a href="patientlogin.php">Book This Package</a></button>
+                </div>
+            </div>
+            <div class="packb">
+                <div class="up">Basic Wellness Checkup</div>
+                <div class="mi">
+                    <ul>&diams; DOCTOR'S CONSULTATION</ul>
+                    <ul>&diams; CBC</ul>
+                    <ul>&diams; CREATININE</ul>
+                    <ul>&diams; RGB</ul>
+                    <ul>&diams; CHEST X-RAY</ul>
+                    <ul>&diams; SGOT</ul>
+                    <ul>&diams; ECG</ul>
+                </div>
+                <hr>
+                <div class="dn">
+                    <button class="a"><a href="patientlogin.php">Book This Package</a></button>
+                </div>
+            </div>
+            <div class="packc">
+                <div class="up">Standard Wellness Checkup</div>
+                <div class="mi">
+                    <ul>&diams; DOCTOR'S CONSULTATION</ul>
+                    <ul>&diams; CBC</ul>
+                    <ul>&diams; SGPT</ul>
+                    <ul>&diams; USG Abdomen</ul>
+                    <ul>&diams; CHEST X-RAY</ul>
+                    <ul>&diams; FBG</ul>
+                    <ul>&diams; TSH</ul>
+                </div>
+                <hr>
+                <div class="dn">
+                    <button class="a"><a href="patientlogin.php">Book This Package</a></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="condition">
+        <div class="last">
+            <div class="left">
+                <img src="logo hospital.jpg" alt="logo">
+                <p>9801202550</p>
+                <p>015159266</p>
+                <p>P. O. Box 11796</p>
+                <p>Dhapasi, Kathmandu, Nepal</p>
+                <a href="mailto:info@nasdhospital.com"><p>info@nasdhospital.com</p></a>
+            </div>
+            <div class="mid">
+                <h3>QUICK LINKS</h3>
+                <a href="#package">Health Package</a><br>
+                <a href="patientlogin.php">Report Download</a><br>
+                <a href="#Services">Services</a>
+            </div>
+            <div class="right">
+                <h3 id="contact">FEEDBACK FORM</h3>
+                <form action="">
+                    Full Name:<br><input type="text" placeholder="Full Name"><br>
+                    Phone Number:<br><input type="tel" maxlength="10" placeholder="Phone Number" required><br>
+                    Email:<br><input type="email" required placeholder="Email"><br>
+                    Message:<br><textarea placeholder="Enter your message here..."></textarea><br>
+                   <button>
+                    <a href="patientlogin.php">Submit</a>
+                   </button>
+                </form>
+            </div>
+        </div>
+        <hr>
+        <div class="terms">
+            <div class="upp"><a href="">Privacy Policy</a> | <a href="">Terms and Conditions</a></div>
+            <div class="down"><p>©2025 NASD International Hospital Pvt. Ltd. All rights reserved.</p></div>
+        </div>
+    </div>
+</body>
+</html>

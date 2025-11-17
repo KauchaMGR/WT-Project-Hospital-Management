@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome Page</title>
+    <style>
+        h2 {
+      font-family: 'Arial', sans-serif;
+      font-size: 3em;
+      background: linear-gradient(45deg, #df0707, #ff8e53);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-align: center;
+      text-shadow: 2px 2px 5px rgba(39, 9, 235, 0.3), 
+                   0 0 15px rgba(255, 255, 255, 0.7);
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(184, 24, 24, 0.4),
+        transparent
+      );
+      animation: shine 3s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        transform: translateX(-100%) skewX(-30deg);
+      }
+      50% {
+        transform: translateX(200%) skewX(-30deg);
+      }
+      100% {
+        transform: translateX(200%) skewX(-30deg);
+      }
+    }
+    body{
+        background-image: url('https://t3.ftcdn.net/jpg/02/96/74/64/360_F_296746476_F0wDElEXSb0Rd1tyDnsCBLVBHGAsJm3O.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        opacity: 2px;
+    
+      }
+     
+    </style>
+</head>
+<body>
+    
+
+    <main>
+        <h2 >Welcome to NASD Hospital Management System</h2>
+       
+        
+        <br>
+        <br><br><br><br><br><br><br>
+    </main>
+<hr>
+    <footer style="text-align: center;">
+        <p>Contact: +123-456-7890 | Email: info@nasdhospital.com</p>
+    </footer>
+</body>
+</html>
